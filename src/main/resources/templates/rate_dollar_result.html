@@ -1,0 +1,25 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+
+<link rel="stylesheet" href="sample.css">
+</head>
+
+<body>
+
+	
+
+	
+	
+<p>ドルへの両替後は以下の金額です。</p>
+<p th:text="両替前：+${yen}+'円'"></p>	
+<p th:text="両替後：+${session.dollar}+'ドル'"></p>
+
+
+<p><a href="index.html">topへ戻る</a></p>
+
+
+</body>
+
+</html>
