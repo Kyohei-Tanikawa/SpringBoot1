@@ -6,6 +6,7 @@ import jakarta.servlet.http.HttpSession;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.RequestMapping;
 
+import jp.co.tanikawa.model.Car;
 import jp.co.tanikawa.model.TypeDAO;
 
 @Controller
@@ -23,7 +24,8 @@ public class TypeController {
 		s.setAttribute("type_no", type_no);
 		s.setAttribute("type", type);
 
-		
+		Car car = new Car();
+		car.setCar_no(1);
 		
 		
 		
