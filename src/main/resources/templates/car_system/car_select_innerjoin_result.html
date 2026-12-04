@@ -1,0 +1,41 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+
+<link rel="stylesheet" th:href="@{/sample.css}">
+</head>
+
+<body>
+	
+<p>結果は以下の通りです。</p>
+
+<table>
+	<tr>
+		<th>登録No</th>
+		<th>メーカー</th>
+		<th>車種</th>
+		<th>価格</th>
+		<th>タイプNo</th>
+		<th>タイプ</th>
+
+	</tr>
+	<tr th:each="c:${session.list}">
+		<td th:text="${c.car_no}"></td>
+		<td th:text="${c.manu}"></td>
+		<td th:text="${c.name}"></td>
+		<td th:text="${c.price}"></td>	
+		<td th:text="${c.Type.type_no}"></td>
+		<td th:text="${c.Type.type}"></td>
+		
+	</tr>
+</table>
+
+
+
+<p><a href="rental_car_top.html">レンタカー管理システムtopへ戻る</a></p>
+
+
+</body>
+
+</html>

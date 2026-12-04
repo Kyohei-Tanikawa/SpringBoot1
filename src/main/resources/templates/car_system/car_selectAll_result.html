@@ -1,0 +1,63 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+
+<link rel="stylesheet" th:href="@{/sample.css}">
+</head>
+
+<body>
+	
+<p>結果は以下の通りです。</p>
+
+<table>
+	<tr>
+		<th>登録No</th>
+		<th>メーカー</th>
+		<th>車種</th>
+		<th>価格</th>
+		<th>タイプNo</th>
+		<th>変更</th>
+		<th>削除</th>
+	</tr>
+	<tr th:each="c:${session.list}">
+		<td th:text="${c.car_no}"></td>
+		<td th:text="${c.manu}"></td>
+		<td th:text="${c.name}"></td>
+		<td th:text="${c.price}"></td>	
+		<td th:text="${c.type_no}"></td>
+		<td>
+			<form method="post" th:action="car_updata">
+					<input type="hidden" name="car_no" th:value="${c.car_no}">	
+					<input type="hidden" name="manu" th:value="${c.manu}">
+					<input type="hidden" name="name" th:value="${c.name}">
+					<input type="hidden" name="price" th:value="${c.price}">
+					<input type="hidden" name="type_no" th:value="${c.type_no}">
+					<input type="submit" value="変更">
+			</form>
+			
+			
+		</td>
+		
+		<td>
+			<form method="post" th:action="car_delete">
+					<input type="hidden" name="car_no" th:value="${c.car_no}">	
+					<input type="hidden" name="manu" th:value="${c.manu}">
+					<input type="hidden" name="name" th:value="${c.name}">
+					<input type="hidden" name="price" th:value="${c.price}">
+					<input type="hidden" name="type_no" th:value="${c.type_no}">
+				<input type="submit" value="削除">
+			</form>
+		</td>
+		
+	</tr>
+</table>
+
+
+
+<p><a href="rental_car_top.html">レンタカー管理システムtopへ戻る</a></p>
+
+
+</body>
+
+</html>

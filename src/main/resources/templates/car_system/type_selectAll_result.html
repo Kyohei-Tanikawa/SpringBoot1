@@ -1,0 +1,51 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+
+<link rel="stylesheet" th:href="@{/sample.css}">
+</head>
+
+<body>
+	
+<p>結果は以下の通りです。</p>
+
+<table>
+	<tr>
+		<th>タイプNo</th>
+		<th>タイプ</th>
+		<th>変更</th>
+		<th>削除</th>
+	</tr>
+	<tr th:each="t:${session.list}">	
+		<td th:text="${t.type_no}"></td>
+		<td th:text="${t.type}"></td>
+		<td>
+			<form method="post" th:action="type_updata">
+				<input type="hidden" name="type_no" th:value="${t.type_no}">
+				<input type="hidden" name="type" th:value="${t.type}">
+				<input type="submit" value="変更">
+			</form>
+			
+			
+		</td>
+		
+		<td>
+			<form method="post" th:action="type_delete">
+				<input type="hidden" name="type_no" th:value="${t.type_no}">
+				<input type="hidden" name="type" th:value="${t.type}">
+				<input type="submit" value="削除">
+			</form>
+		</td>
+		
+	</tr>
+</table>
+
+
+
+<p><a href="rental_car_top.html">レンタカー管理システムtopへ戻る</a></p>
+
+
+</body>
+
+</html>

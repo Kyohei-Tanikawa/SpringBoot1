@@ -1,0 +1,30 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+
+<link rel="stylesheet" href="sample.css">
+</head>
+
+<body>
+
+	  
+	<p>変更内容は以下で間違いないですか。</p>
+	<p th:text="'登録No:'+${session.car_no}"></p>
+	<p th:text="'メーカー:'+${session.manu}"></p>
+	<p th:text="'車種：'+${session.name}"></p>
+	<p th:text="'価格：'+${session.price}"></p>
+	<p th:text="'タイプNo:'+${session.type_no}"></p>
+	
+	<form method="post" action="/car_system/car_updata_ok">
+		<p><input type="submit" value="　確定　"></p>
+	</form>
+	
+	
+	<form method="post" action="/car_system/car_updata_no">
+			<p><input type="submit" value="　戻る　"></p>
+		</form>
+
+</body>
+
+</html>

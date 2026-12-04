@@ -1,0 +1,25 @@
+<meta charset="utf-8">
+
+<link rel="stylesheet" href="sample.css">
+</head>
+
+<body>
+
+	  
+	<p>削除内容は以下で間違いないですか。</p>
+	<p th:text="'商品ID:'+${session.v_id}"></p>
+	<p th:text="'商品名：'+${session.name}"></p>
+	<p th:text="'価格：'+${session.price}"></p>
+	
+	<form method="post" action="/veget_system/item_delete_ok">
+		<p><input type="submit" value="　確定　"></p>
+	</form>
+	
+	
+	<form method="post" action="/veget_system/item_select_all">
+				<p><input type="submit" value="　戻る　"></p>
+			</form>
+
+</body>
+
+</html>
