@@ -1,0 +1,27 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+
+<link rel="stylesheet" href="sample.css">
+</head>
+
+<body>
+
+	  
+	<p>変更内容は以下で間違いないですか。</p>
+	<p th:text="'燃料No:'+${session.fuel_no}"></p>
+	<p th:text="'燃料名:'+${session.fuel}"></p>
+	
+	<form method="post" action="/car_system/fuel_updata_ok">
+		<p><input type="submit" value="　確定　"></p>
+	</form>
+	
+	
+	<form method="post" action="/car_system/fuel_updata_no">
+			<p><input type="submit" value="　戻る　"></p>
+		</form>
+
+</body>
+
+</html>

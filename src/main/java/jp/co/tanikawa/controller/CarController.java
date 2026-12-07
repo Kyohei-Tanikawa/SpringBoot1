@@ -29,11 +29,15 @@ public class CarController {
 		String type_no1 = req.getParameter("type_no");
 		int type_no = Integer.parseInt(type_no1);
 		
+		String fuel_no1 = req.getParameter("fuel_no");
+		int fuel_no = Integer.parseInt(fuel_no1);
+		
 		s.setAttribute("car_no", car_no);
 		s.setAttribute("manu", manu);
 		s.setAttribute("name", name);
 		s.setAttribute("price", price);
 		s.setAttribute("type_no", type_no);
+		s.setAttribute("fuel_no", fuel_no);
 		
 		
 		
@@ -49,9 +53,10 @@ public class CarController {
 		String name = (String) s.getAttribute("name");
 		int price = (int) s.getAttribute("price");
 		int type_no = (int) s.getAttribute("type_no");
+		int fuel_no = (int) s.getAttribute("fuel_no");
 
 	
-		CarDAO.insert(car_no, manu, name, price, type_no);
+		CarDAO.insert(car_no, manu, name, price, type_no, fuel_no);
 		
 		
 		return "car_system/car_insert_result";
@@ -89,11 +94,15 @@ public class CarController {
 		String type_no1 = req.getParameter("type_no");
 		int type_no = Integer.parseInt(type_no1);
 		
+		String fuel_no1 = req.getParameter("fuel_no");
+		int fuel_no = Integer.parseInt(fuel_no1);
+		
 		s.setAttribute("car_no", car_no);
 		s.setAttribute("manu", manu);
 		s.setAttribute("name", name);
 		s.setAttribute("price", price);
 		s.setAttribute("type_no", type_no);
+		s.setAttribute("fuel_no", fuel_no);
 		
 		
 		return "car_system/car_selectAll_updata";
@@ -110,11 +119,15 @@ public class CarController {
 		int price = Integer.parseInt(price1);
 		String type_no1 = req.getParameter("type_no");
 		int type_no = Integer.parseInt(type_no1);
+		String fuel_no1 = req.getParameter("fuel_no");
+		int fuel_no = Integer.parseInt(fuel_no1);
+		
 		
 		s.setAttribute("manu", manu);
 		s.setAttribute("name", name);
 		s.setAttribute("price", price);
 		s.setAttribute("type_no", type_no);
+		s.setAttribute("fuel_no", fuel_no);
 		
 		
 		return "car_system/car_selectAll_updata_kakunin";
@@ -128,9 +141,10 @@ public class CarController {
 		String name = (String) s.getAttribute("name");
 		int price = (int) s.getAttribute("price");
 		int type_no = (int) s.getAttribute("type_no");
+		int fuel_no = (int) s.getAttribute("fuel_no");
 
 	
-		CarDAO.updata(car_no,manu, name, price,type_no);
+		CarDAO.updata(car_no,manu, name, price,type_no, fuel_no);
 		
 		
 		return "car_system/car_updata_result";
@@ -158,11 +172,15 @@ public class CarController {
 		String type_no1 = req.getParameter("type_no");
 		int type_no = Integer.parseInt(type_no1);
 		
+		String fuel_no1 = req.getParameter("fuel_no");
+		int fuel_no = Integer.parseInt(fuel_no1);
+		
 		s.setAttribute("car_no", car_no);
 		s.setAttribute("manu", manu);
 		s.setAttribute("name", name);
 		s.setAttribute("price", price);
 		s.setAttribute("type_no", type_no);
+		s.setAttribute("fuel_no", fuel_no);
 		
 		
 		
@@ -185,7 +203,27 @@ public class CarController {
 	@RequestMapping("car_system/car_select_innerjoin")
 	public String car_select_innerjoin(HttpSession s) {
 		
-		s.setAttribute("list", CarDAO.SelectInnerjoin());;
+		s.setAttribute("list", CarDAO.SelectInnerjoin());
+		
+		return "car_system/car_select_innerjoin_result";
+	}
+	
+	
+	@RequestMapping("car_system/car_search")
+	public String car_search(HttpServletRequest req,HttpSession s) {
+		
+		String manu = req.getParameter("manu");
+		String type_no1 = req.getParameter("type_no");
+		int type_no = Integer.parseInt(type_no1);
+		
+		String fuel_no1 = req.getParameter("fuel_no");
+		int fuel_no = Integer.parseInt(fuel_no1);
+		
+		s.setAttribute("manu", manu);
+		s.setAttribute("type_no", type_no);
+		s.setAttribute("fuel_no", fuel_no);
+		
+		s.setAttribute("list", CarDAO.SearchInnerjoin(manu,type_no,fuel_no));
 		
 		return "car_system/car_select_innerjoin_result";
 	}

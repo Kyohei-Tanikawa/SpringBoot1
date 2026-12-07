@@ -17,6 +17,8 @@
 		<th>車種</th>
 		<th>価格</th>
 		<th>タイプNo</th>
+		<th>燃料No</th>
+		
 		<th>変更</th>
 		<th>削除</th>
 	</tr>
@@ -25,14 +27,16 @@
 		<td th:text="${c.manu}"></td>
 		<td th:text="${c.name}"></td>
 		<td th:text="${c.price}"></td>	
-		<td th:text="${c.type_no}"></td>
+		<td th:text="${c.type.type_no}"></td>
+		<td th:text="${c.fuel.fuel_no}"></td>
 		<td>
 			<form method="post" th:action="car_updata">
 					<input type="hidden" name="car_no" th:value="${c.car_no}">	
 					<input type="hidden" name="manu" th:value="${c.manu}">
 					<input type="hidden" name="name" th:value="${c.name}">
 					<input type="hidden" name="price" th:value="${c.price}">
-					<input type="hidden" name="type_no" th:value="${c.type_no}">
+					<input type="hidden" name="type_no" th:value="${c.type.type_no}">
+					<input type="hidden" name="fuel_no" th:value="${c.fuel.fuel_no}">
 					<input type="submit" value="変更">
 			</form>
 			
@@ -45,7 +49,8 @@
 					<input type="hidden" name="manu" th:value="${c.manu}">
 					<input type="hidden" name="name" th:value="${c.name}">
 					<input type="hidden" name="price" th:value="${c.price}">
-					<input type="hidden" name="type_no" th:value="${c.type_no}">
+					<input type="hidden" name="type_no" th:value="${c.type.type_no}">
+					<input type="hidden" name="fuel_no" th:value="${c.fuel.fuel_no}">
 				<input type="submit" value="削除">
 			</form>
 		</td>

@@ -8,25 +8,35 @@ public class Car {
 	private int price;
 	//private int type_no;
 	private Type type = new Type();
+	private Fuel fuel = new Fuel();
 	
-	public Car(int car_no,String manu, String name, int price,Type type) {
+	//合同表示
+	public Car(int car_no,String manu, String name, int price,Type type,Fuel fuel) {
 		setCar_no(car_no);
 		setManu(manu);
 		setName(name);
 		setPrice(price);
 		setType(type);
+		setFuel(fuel);
+		/*
+		type.setType_no(type_no);
+		fuel.setFuel_no(fuel_no);
+		type.setType_no(type);
+		fuel.setFuel_no(fuel);
+		*/
 	}
 	
 	public Car() {
 	
 	}
 	
-	public Car(int car_no,String manu, String name, int price,int type_no) {
+	public Car(int car_no,String manu, String name, int price,int type_no,int fuel_no) {
 		setCar_no(car_no);
 		setManu(manu);
 		setName(name);
 		setPrice(price);
 		type.setType_no(type_no);
+		fuel.setFuel_no(fuel_no);
 	}
 	
 	public int getCar_no() {
@@ -62,6 +72,13 @@ public class Car {
 
 	public Type getType() {
 		return type;
+	}
+	
+	public Fuel getFuel() {
+		return fuel;
+	}
+	public void setFuel(Fuel fuel) {
+		this.fuel = fuel;
 	}
 
 	public void setType(Type type) {

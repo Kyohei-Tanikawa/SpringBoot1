@@ -1,74 +1,114 @@
-* {
-	box-sizing: border-box;
-}
+@charset "UTF-8";
 
+/* 全体のベース設定 */
 body {
-	margin: 0;
-	padding: 32px 16px;
-	font-family: "Hiragino Sans", "Meiryo", sans-serif;
-	background-color: #f6f8f5;
-	color: #222;
+    font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+    background-color: #f4f7f9;
+    color: #333;
+    margin: 0;
+    padding: 30px 20px;
 }
 
-.container {
-	max-width: 720px;
-	margin: 0 auto;
-	background: #fff;
-	padding: 24px 28px;
-	border-radius: 8px;
-	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+/* 見出しテキスト */
+body > p:first-of-type {
+    max-width: 1000px;
+    margin: 0 auto 15px auto;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #1e3a5f;
+    border-left: 5px solid #0066cc;
+    padding-left: 12px;
 }
 
-.lead {
-	margin-top: 0;
-	margin-bottom: 16px;
-	font-weight: bold;
+/* テーブル全体 */
+table {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    border-collapse: collapse;
+    background-color: #ffffff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    border-radius: 8px;
+    overflow: hidden;
 }
 
-.result-table {
-	width: 100%;
-	border-collapse: collapse;
-	margin-bottom: 24px;
+/* ヘッダー行（スクロール時に上部固定） */
+th {
+    background-color: #1e3a5f;
+    color: #ffffff;
+    font-weight: 600;
+    padding: 14px 12px;
+    text-align: center;
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+    position: sticky;
+    top: 0;
+    z-index: 1;
 }
 
-.result-table th,
-.result-table td {
-	padding: 12px 14px;
-	border: 1px solid #d9e0d6;
-	text-align: left;
+/* データセル */
+td {
+    padding: 12px;
+    border-bottom: 1px solid #e6ebf1;
+    font-size: 0.95rem;
+    text-align: center;
 }
 
-.result-table th {
-	background-color: #4a7c59;
-	color: #fff;
-	font-weight: bold;
+/* 偶数行の背景色（ゼブラストライプ） */
+tr:nth-child(even) {
+    background-color: #f8fafc;
 }
 
-.result-table tbody tr:nth-child(even) {
-	background-color: #f9fbf8;
+/* マウスホバー時の行ハイライト */
+tr:hover {
+    background-color: #e8f2ff;
+    transition: background-color 0.15s ease;
 }
 
-.result-table tbody tr:hover {
-	background-color: #edf5ea;
+/* 列ごとの配置調整 */
+td:nth-child(1), /* 登録No */
+td:nth-child(5), /* タイプNo */
+td:nth-child(7)  /* 燃料No */ {
+    color: #666;
+    font-weight: bold;
+    width: 7%;
 }
 
-.result-table th.num,
-.result-table td.num {
-	text-align: right;
-	white-space: nowrap;
+td:nth-child(2), /* メーカー */
+td:nth-child(3)  /* 車種 */ {
+    text-align: left;
+    font-weight: 500;
 }
 
-.back-link {
-	margin: 0;
+td:nth-child(4)  /* 価格 */ {
+    text-align: right;
+    font-family: Consolas, Monaco, monospace;
+    font-weight: bold;
+    color: #0066cc;
+    padding-right: 20px;
 }
 
-.back-link a {
-	display: inline-block;
-	color: #2f5d3e;
-	text-decoration: none;
-	font-weight: bold;
+/* トップへ戻るリンクをボタン風にデザイン */
+body > p:last-of-type {
+    max-width: 1000px;
+    margin: 25px auto 0 auto;
+    text-align: center;
 }
 
-.back-link a:hover {
-	text-decoration: underline;
+body > p:last-of-type a {
+    display: inline-block;
+    padding: 10px 24px;
+    background-color: #1e3a5f;
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 0.95rem;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+body > p:last-of-type a:hover {
+    background-color: #0066cc;
+    transform: translateY(-1px);
 }

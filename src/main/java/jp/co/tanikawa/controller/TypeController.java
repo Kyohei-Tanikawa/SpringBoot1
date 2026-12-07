@@ -13,7 +13,7 @@ import jp.co.tanikawa.model.TypeDAO;
 public class TypeController {
 	
 	@RequestMapping("car_system/type_insert")
-	public String car_insert(HttpServletRequest req,HttpSession s) {
+	public String type_insert(HttpServletRequest req,HttpSession s) {
 	
 		String type_no1 = req.getParameter("type_no");
 		int type_no = Integer.parseInt(type_no1);

@@ -1,0 +1,51 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+
+<link rel="stylesheet" th:href="@{/sample.css}">
+</head>
+
+<body>
+	
+<p>結果は以下の通りです。</p>
+
+<table>
+	<tr>
+		<th>燃料No</th>
+		<th>燃料名</th>
+		<th>変更</th>
+		<th>削除</th>
+	</tr>
+	<tr th:each="t:${session.list}">	
+		<td th:text="${t.fuel_no}"></td>
+		<td th:text="${t.fuel}"></td>
+		<td>
+			<form method="post" th:action="fuel_updata">
+				<input type="hidden" name="fuel_no" th:value="${t.fuel_no}">
+				<input type="hidden" name="fuel" th:value="${t.fuel}">
+				<input type="submit" value="変更">
+			</form>
+			
+			
+		</td>
+		
+		<td>
+			<form method="post" th:action="fuel_delete">
+				<input type="hidden" name="fuel_no" th:value="${t.fuel_no}">
+								<input type="hidden" name="fuel" th:value="${t.fuel}">
+				<input type="submit" value="削除">
+			</form>
+		</td>
+		
+	</tr>
+</table>
+
+
+
+<p><a href="rental_car_top.html">レンタカー管理システムtopへ戻る</a></p>
+
+
+</body>
+
+</html>
